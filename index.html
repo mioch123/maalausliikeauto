@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maalausliike Auto | Automaalaamo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-bg: #ffffff;
+            --color-bg-alt: #f0f4fa;
+            --color-cream: #1a4fa8;
+            --color-white: #111111;
+            --color-gray: #5a6070;
+            --color-border: #d0d8e8;
+            --color-accent: #1a4fa8;
+
+            --font-display: 'Archivo Black', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --grid-pad: 2rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-white);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 { text-transform: uppercase; }
+
+        .t-mono {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-gray);
+        }
+
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            padding: var(--grid-pad);
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .header-center {
+            text-align: center;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            border-bottom: 2px solid var(--color-accent);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .logo-text {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+
+        .header-right {
+            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            gap: 2rem;
+        }
+
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?q=80&w=2525&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 60%;
+            z-index: 1;
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 11vw, 14rem);
+            line-height: 0.8;
+            color: var(--color-accent);
+            text-align: center;
+            white-space: nowrap;
+            letter-spacing: -0.02em;
+            pointer-events: none;
+        }
+
+        .hero-subtitle-container {
+            position: absolute;
+            bottom: var(--grid-pad);
+            left: var(--grid-pad);
+            right: var(--grid-pad);
+            z-index: 3;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: end;
+        }
+
+        .hero-subtitle-container .dense-paragraph {
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .dense-paragraph {
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: var(--color-gray);
+            text-align: justify;
+            max-width: 600px;
+            letter-spacing: 0.02em;
+        }
+
+        .dense-paragraph strong {
+            color: var(--color-white);
+            font-weight: 700;
+        }
+
+        .hero-subtitle-container .dense-paragraph strong {
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,1);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            background: transparent;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--color-accent);
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: #ffffff;
+            border-color: var(--color-accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--color-accent);
+        }
+
+        .content-section {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .section-header {
+            padding: var(--grid-pad);
+            border-right: 1px solid var(--color-border);
+            background-color: var(--color-bg-alt);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--color-accent);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            margin-top: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .service-item {
+            padding: var(--grid-pad);
+            border-right: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 300px;
+            transition: background-color 0.3s;
+        }
+
+        .service-item:nth-child(even) { border-right: none; }
+        .service-item:nth-last-child(-n+2) { border-bottom: none; }
+
+        .service-item:hover {
+            background-color: var(--color-bg-alt);
+        }
+
+        .service-num {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .service-name {
+            font-family: var(--font-body);
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-desc {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            line-height: 1.5;
+        }
+
+        .process-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .process-step {
+            padding: var(--grid-pad);
+            border-right: 1px solid var(--color-border);
+        }
+        .process-step:last-child { border-right: none; }
+
+        .process-step img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            margin-bottom: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .partners-band {
+            padding: var(--grid-pad);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+        }
+
+        .partner-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            opacity: 0.5;
+            letter-spacing: 0.05em;
+        }
+
+        footer {
+            padding: 4rem var(--grid-pad) 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            width: 100%;
+            max-width: 1000px;
+            text-align: left;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h5 {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--color-gray);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .copyright {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            text-transform: uppercase;
+        }
+
+        .crosshair {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+        }
+        .crosshair::before, .crosshair::after {
+            content: '';
+            position: absolute;
+            background: var(--color-accent);
+        }
+        .crosshair::before { top: 9px; left: 0; width: 100%; height: 1px; }
+        .crosshair::after { top: 0; left: 9px; width: 1px; height: 100%; }
+
+        .ch-1 { top: var(--grid-pad); left: var(--grid-pad); }
+        .ch-2 { top: var(--grid-pad); right: var(--grid-pad); }
+
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 10vw; }
+            .content-section { grid-template-columns: 1fr; }
+            .section-header { border-right: none; border-bottom: 1px solid var(--color-border); flex-direction: row; align-items: center; }
+            .section-title { writing-mode: horizontal-tb; transform: none; margin-top: 0; font-size: 2rem; }
+            .hero-subtitle-container { grid-template-columns: 1fr; gap: 1rem; }
+            .hero-actions { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="automaalaus.html" class="t-mono" style="text-decoration:none; color:inherit;">AUTOMAALAUS</a>
+            <span class="t-mono">SUOMI</span>
+        </div>
+        <div class="header-center">
+            <div class="logo-mark"></div>
+            <div class="logo-text">MAALAUSLIIKE AUTO</div>
+        </div>
+        <div class="header-right">
+            <span class="t-mono">maalausliikeauto.fi</span>
+            <span class="t-mono">Ma-Pe 07:30 - 16:30</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="crosshair ch-1"></div>
+        <div class="crosshair ch-2"></div>
+        <div class="hero-bg"></div>
+
+        <h1 class="hero-title">MAALAAMO</h1>
+
+        <div class="hero-subtitle-container">
+            <div class="dense-paragraph">
+                [SYS_INFO: AUTOMAALAAMO_FIN] Maalausliike Auto on kokenut automaalaamo, joka tarjoaa korkealaatuisia maalaus- ja korjauspalveluja. <strong>Erikoisosaamisemme kattaa täysmaalaukset, naarmut ja kolhut, puskurikorjaukset sekä ruosteenkäsittelyn.</strong> Käytämme prosessissamme ainoastaan huippuluokan materiaaleja varmistaaksemme tehtaan alkuperäistä vastaavan tai paremman viimeistelyn. Jokainen työ tehdään ammattitaidolla ja tarkkuudella.
+            </div>
+
+            <div class="hero-actions">
+                <a href="#tarjous" class="btn btn-primary">Pyydä Tarjous</a>
+                <a href="#yhteys" class="btn">Varaa Aika</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="partners-band">
+        <div class="t-mono">Hyväksytyt Kumppanit //</div>
+        <div class="partner-logo">SKKL</div>
+        <div class="partner-logo">SPIES HECKER</div>
+        <div class="partner-logo">COLORNET</div>
+        <div class="partner-logo">VAKUUTUSYHTIÖT</div>
+    </div>
+
+    <section class="content-section">
+        <div class="section-header">
+            <span class="t-mono">Palvelut / 01</span>
+            <h2 class="section-title">ERIKOISOSAAMINEN</h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-item">
+                <div>
+                    <div class="service-num">[01]</div>
+                    <h3 class="service-name"><a href="automaalaus.html" style="color: inherit; text-decoration: none;">Automaalaus</a></h3>
+                    <p class="service-desc">Täydelliset ylimaalausprojektit ja sävytarkat osamaalaukset. Huippuluokan uunit ja värijärjestelmät takaavat virheettömän ja kestävän pinnan kaikille merkeille.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-num">[02]</div>
+                    <h3 class="service-name">Kolarikorjaus</h3>
+                    <p class="service-desc">Vauriokorjaukset pienistä naarmuista suuriin rakenteellisiin vaurioihin. Olemme kaikkien suomalaisten vakuutusyhtiöiden hyväksymä korjaamo.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-num">[03]</div>
+                    <h3 class="service-name">Muovikorjaus</h3>
+                    <p class="service-desc">Puskurien ja muiden muoviosien ammattitaitoinen hitsaus ja korjaus. Usein osan vaihtamista edullisempi ja ympäristöystävällisempi vaihtoehto.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-num">[04]</div>
+                    <h3 class="service-name">Ruosteenkäsittely</h3>
+                    <p class="service-desc">Ruosteen mekaaninen poisto ja korroosiosuoja-ainekäsittely. Pohjan suojaus ja alustasuoja pitävät auton arvon kunnossa pitkäksi aikaa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-header">
+            <span class="t-mono">Prosessi / 02</span>
+            <h2 class="section-title">TYÖVAIHEET</h2>
+        </div>
+
+        <div class="process-strip">
+            <div class="process-step">
+                <img src="assets/step_1_prep.png" alt="Pohjatyöt">
+                <div class="t-mono" style="margin-bottom: 0.5rem; color: var(--color-accent);">Vaihe 1: POHJATYÖT</div>
+                <p class="dense-paragraph">Maalaustuloksen perusta. Vaurioituneen alueen oikaisu, hionta, kittaaminen ja hiontavärin ruiskutus. Tarkkuus tässä vaiheessa estää heijastumat ja virheet lopullisessa pinnassa.</p>
+            </div>
+            <div class="process-step">
+                <img src="assets/step_2_paint.png" alt="Maalaus">
+                <div class="t-mono" style="margin-bottom: 0.5rem; color: var(--color-accent);">Vaihe 2: MAALAUS</div>
+                <p class="dense-paragraph">Sävyn mittaus spektrofotometrillä ja digitaalinen sävytys. Värimassan ruiskutus paineistetussa, pölyttömässä maalauskammiossa ammattituotteilla.</p>
+            </div>
+            <div class="process-step">
+                <img src="assets/step_3_finish.png" alt="Viimeistely">
+                <div class="t-mono" style="margin-bottom: 0.5rem; color: var(--color-accent);">Vaihe 3: LAKKAUS &amp; VIIMEISTELY</div>
+                <p class="dense-paragraph">HS-kirkaslakan ruiskutus ja uunitus. Pinnan jäähdyttyä suoritetaan laaduntarkastus, mahdollinen vesihionta ja kiillotus täydellisen tehdaslaadun saavuttamiseksi.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>YHTEYSTIEDOT</h5>
+                <p>Osoite<br>Paikkakunta<br>Suomi</p>
+                <br>
+                <p>Puh: 000 000 0000<br>info@maalausliikeauto.fi</p>
+            </div>
+            <div class="footer-col">
+                <h5>AUKIOLOAJAT</h5>
+                <p>Maanantai - Perjantai<br>07:30 - 16:30</p>
+                <br>
+                <p>Lauantai - Sunnuntai<br>Suljettu</p>
+            </div>
+            <div class="footer-col">
+                <h5>VAKUUTUSYHTIÖT</h5>
+                <p class="dense-paragraph" style="color: var(--color-gray);">Toimimme yhteistyössä kaikkien suomalaisten vakuutusyhtiöiden kanssa. Teemme vahinkotarkastukset ja kustannuslaskelmat suoraan yhtiölle.</p>
+            </div>
+        </div>
+
+        <div class="copyright">©COPYRIGHT MAALAUSLIIKE AUTO</div>
+    </footer>
+
+</body>
+</html>
